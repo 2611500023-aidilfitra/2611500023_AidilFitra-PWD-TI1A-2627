@@ -12,4 +12,6 @@ yang saya lakukan adalah :
 8. Mengolah dan memvalidasi pilihan checkbox P12, pengujian: Mengirim formulir dengan memilih satu topik dan kemudian dua topik, dan memastikan pilihan yang diproses hanya berasal dari nilai HTML atau CSS, dan menguji kondisi ketika tidak ada topik yang dipilih
 9. Menguji validasi dan normalisasi data formulir P12, pengujian: Memastikan masukan valid tidak menghasilkan pesan kesalahan validasi, sedangkan masukan tidak valid menghasilkan pesan sesuai aturan yang dilanggar. Setelah pengujian, mengembalikan atribut formulir seperti semula
 10. Menentukan kueri INSERT data kontak P12, pengujian: Memeriksa kueri pada index.php, dan memastikan nama tabel dan delapan kolom sesuai dengan struktur tbl_kontak_2611500023 pada PhpMyAdmin, dan memastikan jumlah placeholder sama dengan jumlah kolom yang akan diisi
-12. 
+11. Menyiapkan statement INSERT menggunakan mysqli_prepare, pengujian: Memeriksa pemanggilan mysqli_prepare() dan memastikan menggunakan $koneksi serta $sqlInsert, dan memeriksa penanganan ketika hasil persiapan statement gagal
+12.  Mengikat parameter kueri INSERT menggunakan MySQLi, pengujian: Memeriksa jumlah tipe data dan variabel yang diikat. Memastikan terdapat delapan parameter, urutannya sesuai dengan placeholder, dan tipe data semester menggunakan i
+13. 
