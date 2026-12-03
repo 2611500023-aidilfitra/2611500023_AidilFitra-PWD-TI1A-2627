@@ -13,5 +13,6 @@ yang saya lakukan adalah :
 9. Menguji validasi dan normalisasi data formulir P12, pengujian: Memastikan masukan valid tidak menghasilkan pesan kesalahan validasi, sedangkan masukan tidak valid menghasilkan pesan sesuai aturan yang dilanggar. Setelah pengujian, mengembalikan atribut formulir seperti semula
 10. Menentukan kueri INSERT data kontak P12, pengujian: Memeriksa kueri pada index.php, dan memastikan nama tabel dan delapan kolom sesuai dengan struktur tbl_kontak_2611500023 pada PhpMyAdmin, dan memastikan jumlah placeholder sama dengan jumlah kolom yang akan diisi
 11. Menyiapkan statement INSERT menggunakan mysqli_prepare, pengujian: Memeriksa pemanggilan mysqli_prepare() dan memastikan menggunakan $koneksi serta $sqlInsert, dan memeriksa penanganan ketika hasil persiapan statement gagal
-12.  Mengikat parameter kueri INSERT menggunakan MySQLi, pengujian: Memeriksa jumlah tipe data dan variabel yang diikat. Memastikan terdapat delapan parameter, urutannya sesuai dengan placeholder, dan tipe data semester menggunakan i
-13. 
+12.  Mengikat parameter kueri INSERT menggunakan MySQLi, pengujian: Memeriksa jumlah tipe data dan variabel yang diikat. Memastikan terdapat delapan parameter, urutannya sesuai dengan placeholder, dan tipe data semester menggunakan MySQLi
+13. Menjalankan kueri INSERT menggunakan MySQLi, pengujian: Memeriksa pemanggilan mysqli_stmt_execute() dan memastikan hasilnya diperiksa menggunakan percabangan if. Memastikan kondisi berhasil dan gagal memiliki penanganan session yang sesuai
+14. 
