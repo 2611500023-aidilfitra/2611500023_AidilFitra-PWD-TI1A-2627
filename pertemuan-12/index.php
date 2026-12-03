@@ -59,6 +59,7 @@ if (is_array($minatInput)) {
 		}
 	}
 }
+
 // Validasi nama.
 if (strlen($nama) < 3 || strlen($nama) > 50) {
 	$errors[] = "Nama harus diisi 3 sampai 50 karakter.";
