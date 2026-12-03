@@ -1,6 +1,5 @@
 <?php
-#dimatikan pada P11
-#session_start();
+session_start(); #P12
 
 require_once("fungsi.php");
 require_once("koneksi.php"); #P11
@@ -26,6 +25,7 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 // P12: Mengambil dan memvalidasi data formulir.
 $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+	// Pemrosesan data formulir dilakukan di dalam blok ini.
 	// Mengambil data teks dari formulir.
 	$nama = is_string($_POST["nama"] ?? null)
 		? trim($_POST["nama"])
@@ -48,6 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	$pesan = is_string($_POST["pesan"] ?? null)
 		? trim($_POST["pesan"])
 		: "";
+
 	// Mengambil data checkbox.
 	$minatInput = $_POST["minat"] ?? [];
 	$minatValid = [];
@@ -58,19 +59,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 			}
 		}
 	}
+
 	// Validasi nama.
 	if (strlen($nama) < 3 || strlen($nama) > 50) {
 		$errors[] = "Nama harus diisi 3 sampai 50 karakter.";
 	}
+
 	// Validasi email.
 	if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 		$errors[] = "Alamat email tidak valid.";
 	}
+
 	// Validasi semester.
 	$semesterValid = filter_var($semesterForm, FILTER_VALIDATE_INT);
 	if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) {
 		$errors[] = "Semester harus berupa angka 1 sampai 14.";
 	}
+
 	// Validasi tanggal.
 	$tanggalValid = false;
 	if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
@@ -84,22 +89,37 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	if (!$tanggalValid) {
 		$errors[] = "Tanggal kunjungan tidak valid.";
 	}
+
 	// Validasi jenis pesan.
 	if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
 		$errors[] = "Jenis pesan tidak valid.";
 	}
-	// Validasi topik yang diminati.
-	if (count($minatValid) === 0) {
-		$errors[] = "Pilih minimal satu topik yang diminati.";
-	}
+
 	// Validasi program studi.
 	if (!in_array($prodi, ["SI", "TI"], true)) {
 		$errors[] = "Program studi tidak valid.";
 	}
+
 	// Validasi pesan.
 	if ($pesan === "" || strlen($pesan) > 300) {
 		$errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 	}
+
+	// Validasi topik yang diminati.
+	if (count($minatValid) === 0) {
+		$errors[] = "Pilih minimal satu topik yang diminati.";
+	}
+
+	// Validasi program studi.
+	if (!in_array($prodi, ["SI", "TI"], true)) {
+		$errors[] = "Program studi tidak valid.";
+	}
+
+	// Validasi pesan.
+	if ($pesan === "" || strlen($pesan) > 300) {
+		$errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
+	}
+
 	// Menyimpan input untuk ditampilkan kembali jika validasi gagal.
 	$oldInput = [
 		"nama" => $nama,
@@ -111,6 +131,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		"prodi" => $prodi,
 		"pesan" => $pesan
 	];
+
 	if (count($errors) > 0) {
 		// Menyimpan pesan kesalahan dan input lama ke session.
 		$_SESSION["form_errors"] = $errors;
@@ -119,11 +140,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	} else {
 		// Menggabungkan pilihan minat menjadi satu teks.
 		$minat = implode(", ", $minatValid);
+
 		// Menyiapkan kueri INSERT.
-		$sqlInsert = "INSERT INTO tbl_kontak_nim
+		$sqlInsert = "INSERT INTO tbl_kontak_2611500023
 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
 VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
 		$stmt = mysqli_prepare($koneksi, $sqlInsert);
+
 		if ($stmt) {
 			// Mengikat nilai ke parameter kueri.
 			mysqli_stmt_bind_param(
@@ -160,14 +184,21 @@ VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 			unset($_SESSION["status_validasi"]);
 		}
 	}
+
 	// Mengarahkan kembali browser ke halaman GET.
 	header("Location: index.php#contact");
 	exit;
 }
+
 // P12: Mengambil pesan sementara dari session setelah redirect.
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];
+
+// Menghapus data sementara agar hanya ditampilkan satu kali.
+unset($_SESSION["form_errors"]);
+unset($_SESSION["status_validasi"]);
+unset($_SESSION["old_input"]);
 
 // P8: Memproses data formulir rencana kegiatan dan menyimpannya ke session.
 if (
@@ -224,6 +255,7 @@ if (
 	header("Location: index.php#rencana-kegiatan");
 	exit;
 }
+
 $namaKegiatan = $_SESSION["nama_kegiatan"] ?? "";
 $kategoriKegiatan = $_SESSION["kategori_kegiatan"] ?? "";
 $tanggalPelaksanaan = $_SESSION["tanggal_pelaksanaan"] ?? "";
@@ -532,8 +564,20 @@ switch ($programStudi) {
 
 			<p>
 				Kunjungi
-				<a target="_blank" href="https://github.com/<?= PROFIL_GITHUB ?>">profil GitHub saya</a>.
+				<a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub
+					saya</a>.
 			</p>
+			<?php if (count($errors) > 0): ?>
+				<ul class="form-feedback-error">
+					<?php foreach ($errors as $error): ?>
+						<li><?= bersihkan($error); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php elseif ($statusValidasi !== ""): ?>
+				<p class="form-feedback-success">
+					<?= bersihkan($statusValidasi); ?>
+				</p>
+			<?php endif; ?>
 
 			<form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
 				<div class="form-group">
