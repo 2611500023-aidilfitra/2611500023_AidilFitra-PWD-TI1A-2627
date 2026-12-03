@@ -8,3 +8,4 @@ yang saya lakukan adalah :
 4. Mengaktifkan session pada halaman utama P12, pengujian: Memeriksa bagian awal index.php dan memastikan session_start() ditulis sebelum pemanggilan berkas lain dan sebelum keluaran HTML
 5. Menambahkan pemeriksaan metode POST pada P12, pengujian: Mengakses halaman P12 melalui peramban, dan memastikan halaman dapat ditampilkan tanpa menjalankan pemrosesan formulir. Selanjutnya, mengirim formulir menggunakan tombol kirim dan memastikan permintaan diproses melalui metode POST
 6. Mengambil dan menormalisasi data formulir P12, pengujian: Mengirim formulir dengan beberapa nilai teks yang memiliki spasi di awal atau akhir
+7. Menerapkan validasi sisi peladen pada formulir P12, pengujian: Memeriksa setiap aturan validasi pada index.php, uji masukan yang memenuhi dan tidak memenuhi ketentuan, seperti nama terlalu pendek, format email tidak valid, semester di luar rentang, tanggal tidak valid, serta pesan kosong atau melebihi batas karakter.

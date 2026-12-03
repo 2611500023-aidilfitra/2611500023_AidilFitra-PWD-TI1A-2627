@@ -522,7 +522,7 @@ switch ($programStudi) {
 	</main>
 
 	<footer>
-		<p>&copy; <?= date("Y") ?> <?php echo $namaMahasiswa; ?> [<?= $nim ?>]</p>
+		<p>&copy; <?= date("Y"); ?> <?= bersihkan($namaMahasiswa); ?> [<?= bersihkan($nim); ?>]</p>
 	</footer>
 	<script src="script.js"></script>
 </body>
