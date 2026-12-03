@@ -98,7 +98,72 @@ if (!in_array($prodi, ["SI", "TI"], true)) {
 if ($pesan === "" || strlen($pesan) > 300) {
 	$errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 }
+// Menyimpan input untuk ditampilkan kembali jika validasi gagal.
+$oldInput = [
+	"nama"        => $nama,
+	"email"       => $email,
+	"semester"    => $semesterForm,
+	"tanggal"     => $tanggal,
+	"jenis_pesan" => $jenisPesan,
+	"minat"       => $minatValid,
+	"prodi"       => $prodi,
+	"pesan"       => $pesan
+];
 
+if (count($errors) > 0) {
+	// Validasi gagal: simpan pesan kesalahan dan input lama, JANGAN INSERT.
+	$_SESSION["form_errors"] = $errors;
+	$_SESSION["old_input"] = $oldInput;
+	unset($_SESSION["status_validasi"]);
+} else {
+	// Menggabungkan pilihan minat menjadi satu teks.
+	$minat = implode(", ", $minatValid);
+
+	// Menyiapkan kueri INSERT.
+	$sqlInsert = "INSERT INTO tbl_kontak_2611500009
+						(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+						VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+	$stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+	if ($stmt) {
+		// Mengikat nilai ke parameter kueri.
+		mysqli_stmt_bind_param(
+			$stmt,
+			"ssisssss",
+			$nama,
+			$email,
+			$semesterValid,
+			$tanggal,
+			$jenisPesan,
+			$minat,
+			$prodi,
+			$pesan
+		);
+
+		// Menjalankan kueri INSERT.
+		if (mysqli_stmt_execute($stmt)) {
+			$_SESSION["status_validasi"] =
+				"Data berhasil disimpan ke database.";
+			unset($_SESSION["form_errors"]);
+			unset($_SESSION["old_input"]);
+		} else {
+			$_SESSION["form_errors"] = [
+				"Data gagal disimpan ke database."
+			];
+			$_SESSION["old_input"] = $oldInput;
+			unset($_SESSION["status_validasi"]);
+		}
+
+		mysqli_stmt_close($stmt);
+	} else {
+		$_SESSION["form_errors"] = [
+			"Kueri penyimpanan data gagal disiapkan."
+		];
+		$_SESSION["old_input"] = $oldInput;
+		unset($_SESSION["status_validasi"]);
+	}
+}
 // P8: Memproses data formulir rencana kegiatan dan menyimpannya ke session.
 if (
 	$_SERVER["REQUEST_METHOD"] === "POST"
