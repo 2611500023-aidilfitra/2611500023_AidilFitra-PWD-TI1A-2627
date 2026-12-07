@@ -23,6 +23,7 @@ Catatan kendala:
 `C:\laragon\www\pwd\2611500023_AidilFitra-PWD-TI1A-2627\pertemuan-13\ `
 
 **Hasil pemeriksaan struktur direktori:**
+
 - `index.php`: [Sesuai]
 - `fungsi.php`: [Tersedia]
 - `koneksi.php`: [Tersedia]
@@ -33,6 +34,7 @@ Catatan kendala:
 - Direktori `img/` dan berkas `foto - profil.jpg`: [Tersedia]
 
 **Hasil pemeriksaan layanan:**
+
 - Apache: [Berjalan]
 - MySQL: [Berjalan]
 
@@ -40,6 +42,7 @@ Catatan kendala:
 `http://localhost/pwd/2627/ti1a/2611500023_AidilFitra-PWD-TI1A-2627/pertemuan-13/`
 
 **Hasil pengujian aplikasi:**
+
 - Halaman utama: [Dapat diakses]
 - Tampilan profil dan navigasi: [Sesuai]
 - Formulir Kontak: [Dapat ditampilkan]
@@ -54,3 +57,19 @@ ditampilkan.]
 
 **Catatan kendala:**
 [Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+
+- Nama basis data: db_pwd_2611500023
+- Nama tabel: tbl_kontak_2611500023
+- Atribut primary key: id
+- Tipe data id: INT
+- AUTO_INCREMENT: Ya
+- Jumlah record saat pemeriksaan: [isi jumlah aktual]
+- Record yang tersedia untuk pengujian: [isi ID aktual]
+  Hasil pemeriksaan:
+- Basis data tersedia: Ya/Tidak
+- Tabel kontak tersedia: Ya/Tidak
+- Primary key dan AUTO_INCREMENT sesuai: Ya/Tidak
+- Record kontak tersedia: Ya/Tidak
+  Catatan: [Tuliskan kendala jika ditemukan.]
