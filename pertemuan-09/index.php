@@ -3,14 +3,14 @@ session_start();
 
 include("fungsi.php");
 
-echo "<h1>hai disana</h1>";
-echo bersihkan("<style>
-		* {
-			font-weight: bolder;
-		}
-		</style>");
-echo bersihkan("<h1>hai disana</h1>");
-echo bersihkan("<script>alert('hai');</script>");
+// echo "<h1>hai disana</h1>";
+// echo bersihkan("<style>
+// 		* {
+// 			font-weight: bolder;
+// 		}
+// 		</style>");
+// echo bersihkan("<h1>hai disana</h1>");
+// echo bersihkan("<script>alert('hai');</script>");
 
 // P8: Memproses data formulir rencana kegiatan dan menyimpannya ke session.
 if (
