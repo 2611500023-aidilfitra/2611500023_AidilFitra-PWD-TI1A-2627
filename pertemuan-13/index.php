@@ -276,6 +276,11 @@ $recordDitemukan = ($dataEdit !== null);
 // Menentukan sumber nilai awal formulir.
 $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
 
+// Mengubah data minat dari database menjadi larik.
+$minatForm = $recordDitemukan
+	? array_map("trim", explode(",", $dataEdit["minat"]))
+	: ($oldInput["minat"] ?? []);
+
 // P8: Memproses data formulir rencana kegiatan dan menyimpannya ke session.
 if (
 	$_SERVER["REQUEST_METHOD"] === "POST"
