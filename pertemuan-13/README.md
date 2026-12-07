@@ -78,18 +78,36 @@ ditampilkan.]
 **Hasil pemeriksaan tautan Edit:**
 | ID Record | Tautan Edit | Parameter ID pada URL | Hasil |
 | --- | --- | --- | --- |
-| 9 | Dipilih | `id=9` | [Sesuai/Tidak sesuai] |
-| 10 | Dipilih | `id=10` | [Sesuai/Tidak sesuai] |
+| 1 | Dipilih | `id=1` | [Sesuai] |
+| 2 | Dipilih | `id=2` | [Sesuai] |
 
 **Contoh URL yang dihasilkan:**
-- Record ID 9: `index.php?id=9#contact`
-- Record ID 10: `index.php?id=10#contact`
+- Record ID 1: `index.php?id=1#contact`
+- Record ID 2: `index.php?id=2#contact`
 
 **Catatan hasil pengujian:**
 [Tuliskan hasil pemeriksaan aktual. Pastikan nilai parameter ID pada URL sesuai dengan ID record
 yang dipilih dan tampilan diarahkan ke bagian formulir Kontak.]
 
-**Status pengujian:** [Berhasil/Belum berhasil]
+**Status pengujian:** [Berhasil]
 
+**Catatan kendala:**
+["Tidak ada".]
+
+## E.4 Pengujian Penerimaan dan Validasi Primary Key melalui GET
+**Hasil pengujian:**
+| Parameter ID | Kondisi yang Diuji | Hasil Aktual |
+| ------------ | ------------------------ | ------------------------ |
+| `9` | Bilangan bulat positif | [Lolos validasi] |
+| `abc` | Bukan bilangan bulat | [Ditolak] |
+| `0` | Di bawah batas minimal 1 | [Ditolak] |
+**Contoh URL yang diuji:**
+- ID valid: `index.php?id=1#contact`
+- ID tidak valid: `index.php?id=abc#contact`
+- ID tidak valid: `index.php?id=0#contact`
+**Catatan hasil pengujian:**
+[Tuliskan hasil aktual. Jelaskan apakah ID valid tidak menghasilkan pesan kesalahan validasi dan
+apakah nilai `abc` serta `0` menghasilkan pesan `ID data tidak valid.`.]
+**Status pengujian:** [Berhasil/Belum berhasil]
 **Catatan kendala:**
 [Tuliskan kendala yang ditemukan atau "Tidak ada".]
