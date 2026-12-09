@@ -49,14 +49,12 @@ Catatan kendala:
 - Penyajian data kontak: [Data berhasil ditampilkan]
 
 **Catatan hasil pemeriksaan:**
-[Tuliskan hasil pemeriksaan aktual, termasuk kendala yang ditemukan. Jika seluruh pemeriksaan
-berhasil, jelaskan bahwa aplikasi P13 dapat diakses melalui localhost dan data kontak dapat
-ditampilkan.]
+[plikasi P13 dapat dijalankan melalui localhost. Data kontak dari tabel tbl_kontak_2611500023 berhasil ditampilkan. Formulir tambah juga dapat digunakan untuk menyimpan data kontak baru.]
 
-**Status pemeriksaan:** [Berhasil/Belum berhasil]
+**Status pemeriksaan:** [Berhasil]
 
 **Catatan kendala:**
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+["Tidak ada".]
 
 ## B.3 Pemeriksaan Basis Data dan Tabel Kontak
 
@@ -65,29 +63,30 @@ ditampilkan.]
 - Atribut primary key: id
 - Tipe data id: INT
 - AUTO_INCREMENT: Ya
-- Jumlah record saat pemeriksaan: [isi jumlah aktual]
-- Record yang tersedia untuk pengujian: [isi ID aktual]
+- Jumlah record saat pemeriksaan: [3]
+- Record yang tersedia untuk pengujian: [3 Hasil pemeriksaan]
   Hasil pemeriksaan:
-- Basis data tersedia: Ya/Tidak
-- Tabel kontak tersedia: Ya/Tidak
+- Basis data tersedia: Ya
+- Tabel kontak tersedia: Ya
 - Primary key dan AUTO_INCREMENT sesuai: Ya/Tidak
-- Record kontak tersedia: Ya/Tidak
-  Catatan: [Tuliskan kendala jika ditemukan.]
+- Record kontak tersedia: Ya 
+  Catatan: [Tidak ada]
 
   ## D.3 Pengujian Tautan Edit dan Pengiriman Primary Key
-**Hasil pemeriksaan tautan Edit:**
-| ID Record | Tautan Edit | Parameter ID pada URL | Hasil |
-| --- | --- | --- | --- |
-| 1 | Dipilih | `id=1` | [Sesuai] |
-| 2 | Dipilih | `id=2` | [Sesuai] |
+
+  **Hasil pemeriksaan tautan Edit:**
+  | ID Record | Tautan Edit | Parameter ID pada URL | Hasil |
+  | --- | --- | --- | --- |
+  | 1 | Dipilih | `id=1` | [Sesuai] |
+  | 2 | Dipilih | `id=2` | [Sesuai] |
 
 **Contoh URL yang dihasilkan:**
+
 - Record ID 1: `index.php?id=1#contact`
 - Record ID 2: `index.php?id=2#contact`
 
 **Catatan hasil pengujian:**
-[Tuliskan hasil pemeriksaan aktual. Pastikan nilai parameter ID pada URL sesuai dengan ID record
-yang dipilih dan tampilan diarahkan ke bagian formulir Kontak.]
+[Menguji tampilan record ID yang dipilih pada localhost dan memastikan bahwa URL yang dihasilkan sesuai dengan record ID yang dipilih]
 
 **Status pengujian:** [Berhasil]
 
@@ -95,6 +94,7 @@ yang dipilih dan tampilan diarahkan ke bagian formulir Kontak.]
 ["Tidak ada".]
 
 ## E.4 Pengujian Penerimaan dan Validasi Primary Key melalui GET
+
 **Hasil pengujian:**
 | Parameter ID | Kondisi yang Diuji | Hasil Aktual |
 | ------------ | ------------------------ | ------------------------ |
@@ -102,23 +102,28 @@ yang dipilih dan tampilan diarahkan ke bagian formulir Kontak.]
 | `abc` | Bukan bilangan bulat | [Ditolak] |
 | `0` | Di bawah batas minimal 1 | [Ditolak] |
 **Contoh URL yang diuji:**
+
 - ID valid: `index.php?id=1#contact`
 - ID tidak valid: `index.php?id=abc#contact`
 - ID tidak valid: `index.php?id=0#contact`
-**Catatan hasil pengujian:**
-[Tuliskan hasil aktual. Jelaskan apakah ID valid tidak menghasilkan pesan kesalahan validasi dan
-apakah nilai `abc` serta `0` menghasilkan pesan `ID data tidak valid.`.]
-**Status pengujian:** [Berhasil/Belum berhasil]
-**Catatan kendala:**
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+  **Catatan hasil pengujian:**
+  [Menguji nilai ID valid dengan localhost, pilih ID dan pastikan URL memuat ID yang dipilih. Ubah nilai ID tersebut menjadi abc atau 0 dan pastikan muncul pesan ID data tidak valid.]
+  **Status pengujian:** [Berhasil]
+  **Catatan kendala:**
+  ["Tidak ada".]
 
 ## F.7 Pengujian Pengambilan Satu Record Menggunakan MySQLi Prepared Statement
+
 ### 1. Kueri SELECT
+
 Kueri yang digunakan untuk mengambil satu record berdasarkan primary key:
+
 ```sql
-SELECT * FROM tbl_kontak_nim WHERE id = ?
+SELECT * FROM tbl_kontak_2611500023 WHERE id = ?
 ```
+
 ### 2. Penggunaan MySQLi Prepared Statement
+
 - `mysqli_prepare()`: menyiapkan statement SELECT.
 - `mysqli_stmt_bind_param()`: mengikat parameter ID menggunakan tipe `i` (integer).
 - `mysqli_stmt_execute()`: menjalankan statement.
@@ -126,27 +131,33 @@ SELECT * FROM tbl_kontak_nim WHERE id = ?
 - `mysqli_fetch_assoc()`: mengambil satu record dalam bentuk larik asosiatif.
 - `mysqli_free_result()`: melepaskan hasil kueri.
 - `mysqli_stmt_close()`: menutup statement.
+
 ### 3. Penanganan Kondisi
-| Kondisi | Pesan aplikasi |
+
+| Kondisi                   | Pesan aplikasi                           |
 | ------------------------- | ---------------------------------------- |
-| Persiapan statement gagal | Kueri pengambilan data gagal disiapkan. |
-| Eksekusi kueri gagal | Kueri pengambilan data gagal dijalankan. |
-| Hasil kueri gagal dibaca | Hasil pengambilan data gagal dibaca. |
-| Record tidak ditemukan | Data dengan ID tersebut tidak ditemukan. |
-| Record ditemukan | Data berhasil ditemukan. |
+| Persiapan statement gagal | Kueri pengambilan data gagal disiapkan.  |
+| Eksekusi kueri gagal      | Kueri pengambilan data gagal dijalankan. |
+| Hasil kueri gagal dibaca  | Hasil pengambilan data gagal dibaca.     |
+| Record tidak ditemukan    | Data dengan ID tersebut tidak ditemukan. |
+| Record ditemukan          | Data berhasil ditemukan.                 |
+
 ### 4. Hasil Pengujian
-| ID yang Diuji | Kondisi Record | Pesan Aktual | Hasil |
+
+| ID yang Diuji | Kondisi Record        | Pesan Aktual                 | Hasil                 |
 | ------------- | --------------------- | ---------------------------- | --------------------- |
-| 9 | Record tersedia | [Tuliskan pesan yang tampil] | [Sesuai/Tidak sesuai] |
-| 122 | Record tidak tersedia | [Tuliskan pesan yang tampil] | [Sesuai/Tidak sesuai] |
+| 1             | Record tersedia       | [Tuliskan pesan yang tampil] | [Sesuai] |
+| 120           | Record tidak tersedia | [Tuliskan pesan yang tampil] | [Sesuai] |
+
 ### 5. Catatan Hasil Pengujian
-[Tuliskan hasil pemeriksaan aktual. Jelaskan apakah aplikasi berhasil mengambil record berdasarkan
-ID dan menampilkan pesan yang sesuai ketika record tidak ditemukan.]
-**Status pengujian:** [Berhasil/Belum berhasil]
+
+[Menguji pengambilan satu record menggunakan MySQLi Prepared Statement di localhost. Pertama data ID yang diuji tersedia dan menampilkan pesan Data berhasil ditemukan., kedua menguji ID yang salah dan menampilkan pesan kesalahan berupa Data dengan ID tersebut tidak ditemukan.]
+**Status pengujian:** [Berhasil]
 **Catatan kendala:**
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+["Tidak ada".]
 
 ## G.1 Penentuan Sumber Nilai Formulir
+
 **Variabel yang digunakan:**
 | Variabel | Fungsi |
 | ------------------ | ---------------------------------------------------------- |
@@ -155,40 +166,45 @@ ID dan menampilkan pesan yang sesuai ketika record tidak ditemukan.]
 | `$nilaiForm` | Menentukan sumber nilai awal formulir |
 | `$oldInput` | Mempertahankan masukan sebelumnya pada formulir tambah |
 **Hasil pemeriksaan kode:**
+
 - Kode pengambilan `$oldInput` dari session: [Tetap tersedia/Tidak tersedia]
 - Deklarasi `$modeEdit`: [Sesuai/Tidak sesuai]
 - Deklarasi `$recordDitemukan`: [Sesuai/Tidak sesuai]
 - Penentuan `$nilaiForm`: [Sesuai/Tidak sesuai]
-**Catatan hasil pemeriksaan:**
-[Tuliskan hasil pemeriksaan aktual dan pastikan sumber nilai formulir telah dibedakan antara data
-record hasil SELECT dan old input.]
-**Status pemeriksaan:** [Sesuai/Belum sesuai]
-**Catatan kendala:**
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+  **Catatan hasil pemeriksaan:**
+  [Memeriksa penempatan kode dan memastikan $modeEdit, $recordDitemukan, serta $nilaiForm dideklarasikan setelah proses pengambilan data session. Memastikan kode $oldInput = $_SESSION["old_input"] ?? []; tetap tersedia]
+  **Status pemeriksaan:** [Sesuai]
+  **Catatan kendala:**
+  ["Tidak ada".]
 
 ## G. 2 Pengolahan Data Minat untuk Checkbox
+
 **Kode pengolahan:**
+
 ```php
 $minatForm = $recordDitemukan
 ? array_map("trim", explode(",", $dataEdit["minat"]))
 : ($oldInput["minat"] ?? []);
 ```
+
 **Hasil pemeriksaan kode:**
+
 - Sumber data mode edit: `$dataEdit["minat"]`
 - Pemisah data: koma (`,`)
 - Fungsi pemisah teks: `explode()`
 - Fungsi penghapus spasi: `array_map("trim", ...)`
 - Sumber data mode tambah: `$oldInput["minat"]`
-**Contoh perubahan data:**
-Data teks: `HTML, CSS`
-Hasil larik: `["HTML", "CSS"]`
-**Catatan hasil pemeriksaan:**
-[Tuliskan hasil pemeriksaan aktual terhadap kode pengolahan data minat.]
-**Status pemeriksaan:** [Sesuai/Belum sesuai]
-**Catatan kendala:**
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+  **Contoh perubahan data:**
+  Data teks: `HTML, CSS`
+  Hasil larik: `["HTML", "CSS"]`
+  **Catatan hasil pemeriksaan:**
+  [Memeriksa penempatan deklarasi $minatForm setelah deklarasi $nilaiForm. Memastikan ketika record ditemukan, data minat dari $dataEdit diubah menjadi larik menggunakan explode() dan array_map("trim", ...). Memastikan ketika record tidak ditemukan, pilihan minat tetap menggunakan $oldInput["minat"] atau larik kosong jika tidak tersedia.]
+  **Status pemeriksaan:** [Sesuai]
+  **Catatan kendala:**
+  ["Tidak ada".]
 
 ## G.3 Penerapan Nilai Awal pada Input dan Textarea
+
 **Elemen formulir yang diperbarui:**
 | Elemen | Sumber nilai | Pengamanan keluaran |
 | -------- | ------------------------ | ------------------- |
@@ -198,39 +214,63 @@ Hasil larik: `["HTML", "CSS"]`
 | Tanggal | `$ nilaiForm["tanggal"]` | `bersihkan()` |
 | Pesan | `$nilaiForm["pesan"]` | `bersihkan()` |
 **Hasil pemeriksaan kode:**
-- Input nama: [Sesuai/Belum sesuai]
-- Input email: [Sesuai/Belum sesuai]
-- Input semester: [Sesuai/Belum sesuai]
-- Input tanggal: [Sesuai/Belum sesuai]
-- Textarea pesan: [Sesuai/Belum sesuai]
-**Catatan hasil pemeriksaan:**
-[Tuliskan hasil pemeriksaan aktual terhadap penggunaan `$nilaiForm` dan `bersihkan()` pada kelima
-elemen.]
-**Status pemeriksaan:** [Sesuai/Belum sesuai]
-**Catatan kendala:**
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+- Input nama: [Sesuai]
+- Input email: [Sesuai]
+- Input semester: [Sesuai]
+- Input tanggal: [Sesuai]
+- Textarea pesan: [Sesuai]
+  **Catatan hasil pemeriksaan:**
+  [Memeriksa keempat elemen input dan satu elemen textarea. Memastikan seluruhnya menggunakan $nilaiForm dan tetap menggunakan bersihkan() sebelum nilai ditampilkan ke HTML]
+  **Status pemeriksaan:** [Sesuai]
+  **Catatan kendala:**
+  ["Tidak ada".]
 
 ## G.4 Pengujian Prefill Radio, Checkbox, dan Select
-**Data pilihan pada record yang diuji:**
-- ID record: [Isi ID record]
-- Jenis pesan: [Pertanyaan/Saran]
-- Minat: [Isi pilihan minat]
-- Program studi: [Sistem Informasi/Teknik Informatika]
-**Hasil pemeriksaan formulir edit:**
-| Elemen | Data pada record | Hasil tampilan |
-| -------------------- | ----------------------- | --------------------- |
-| Radio jenis pesan | [Nilai record] | [ Sesuai/Tidak sesuai] |
-| Checkbox HTML | [Dipilih/Tidak dipilih] | [Sesuai/Tidak sesuai] |
-| Checkbox CSS | [Dipilih/Tidak dipilih] | [Sesuai/Tidak sesuai] |
-| Select program studi | [Nilai record] | [Sesuai/Tidak sesuai] |
-**Pemeriksaan formulir tambah:**
-- Radio jenis pesan: [Sesuai/Belum sesuai]
-- Checkbox minat: [Sesuai/Belum sesuai]
-- Select program studi: [Sesuai/Belum sesuai]
-**Catatan hasil pengujian:**
-[Tuliskan hasil aktual. Jelaskan apakah pilihan yang ditampilkan pada formulir edit sesuai dengan
-data record dan apakah mekanisme old input pada formulir tambah tetap berfungsi.]
-**Status pengujian:** [Berhasil/Belum berhasil]
-**Catatan kendala:**
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
 
+**Data pilihan pada record yang diuji:**
+
+- ID record: [1]
+- Jenis pesan: [Saran]
+- Minat: [HTML, CSS ]
+- Program studi: [Teknik Informatika]
+  **Hasil pemeriksaan formulir edit:**
+  | Elemen | Data pada record | Hasil tampilan |
+  | -------------------- | ----------------------- | --------------------- |
+  | Radio jenis pesan | [saran] | [ Sesuai] |
+  | Checkbox HTML | [Dipilih] | [Sesuai] |
+  | Checkbox CSS | [Dipilih] | [Sesuai] |
+  | Select program studi | [Teknik Informatika] | [Sesuai] |
+  **Pemeriksaan formulir tambah:**
+- Radio jenis pesan: [saran]
+- Checkbox minat: [HTML, CSS ]
+- Select program studi: [Teknik Informatika]
+  **Catatan hasil pengujian:**
+  [Membuka formulir edit melalui tautan Edit pada record yang memiliki data pilihan. Memeriksa apakah radio jenis pesan, checkbox minat, dan select program studi menampilkan pilihan sesuai dengan data record. Setelah itu, membuka formulir tambah dan memastikan pilihan sebelumnya dari old input tetap dapat digunakan apabila tersedia]
+  **Status pengujian:** [Berhasil]
+  **Catatan kendala:**
+  ["Tidak ada".]
+
+## G.5 Pengujian Mode Formulir Tambah dan Edit
+
+### 1. Mode Tambah
+
+- Tombol Kirim: [Ditampilkan]
+- Tombol Batal: [Ditampilkan]
+- Validasi JavaScript: [Berfungsi]
+
+### 2. Mode Edit
+
+- Data awal formulir: [Sesuai]
+- Tombol Kirim: [Tidak ditampilkan]
+- Tombol Batal: [Tidak ditampilkan]
+- Keterangan penyimpanan perubahan P14: [Ditampilkan]
+- Pengiriman formulir edit: [Dicegah]
+  **Catatan hasil pengujian:**
+  [Membuka halaman aplikasi melalui mode tambah dan memastikan formulir menampilkan tombol Kirim dan Batal, Memeriksa validasi javascript formulir tambah berjalan sebagaimana mestinya. Memilih tautan Edit pada salah satu record yang tersedia (contohnya ID 1) dan memastikan formulir menampilkan data awal sesuai record yang dipilih, memastikan tombol Kirim dan Batal tidak ditampilkan pada mode Edit. Memastikan keterangan bahwa penyimpanan perubahan akan diterapkan pada P14 ditampilkan, dan memastikan formulir Edit tidak mengirimkan perubahan ketika mekanisme submit dipicu]
+  **Batas implementasi P13:**
+  Formulir edit belum memiliki mekanisme penyimpanan perubahan. Operasi UPDATE akan dikembangkan
+  pada P14.
+  **Status pengujian:** [Berhasil]
+  **Catatan kendala:**
+  ["Tidak ada".]
