@@ -86,3 +86,20 @@ MySQL berjalan, serta aplikasi dapat diakses melalui peramban. ]
 **Status pemeriksaan:** [Berhasil]
 **Catatan kendala:**
 ["Tidak ada".]
+
+## C. Pemahaman Alur Validasi dan Penyimpanan Perubahan Data
+Materi yang telah dipelajari:
+1. Alur UPDATE tahap kedua.
+2. Pengiriman data formulir edit menggunakan POST.
+3. Pemeriksaan metode permintaan dan aksi formulir.
+4. Validasi primary key sebelum UPDATE.
+5. Normalisasi dan validasi data masukan.
+6. Penyimpanan perubahan menggunakan MySQLi Prepared Statement.
+7. Pola Post - Redirect - Get (PRG) dan flash message.
+8. Pemertahanan nilai masukan menggunakan session.
+9. Verifikasi perubahan melalui operasi READ.
+**Hasil pemahaman:**
+[Tuliskan ringkasan pemahaman mengenai alur UPDATE P14 dan hubungan setiap tahap pemrosesan.]
+**Status pembelajaran:** [Selesai/Belum selesai]
+**Perubahan kode:** Belum ada. Pembahasan bagian C berfokus pada pemahaman konsep dan alur
+pengembangan P14.
