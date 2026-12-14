@@ -313,7 +313,7 @@ if (count($errors) > 0) {
 		}
 		mysqli_stmt_close($stmtCek);
 	}
-		
+
 	$recordAda = false;
 	if ($stmtCek) {
 		mysqli_stmt_close($stmtCek);
@@ -505,8 +505,12 @@ berupa angka 1 sampai 14.";
 		"pesan"			=> $pesan,
 	];
 
-	// PRG: mencegah pengiriman POST berulang ketika halaman dimuat ulang.
-	header("Location: index.php#contact");
+	// P14: PRG; pertahankan konteks edit jika proses UPDATE gagal.
+	$updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0);
+	$tujuan = $updateGagal
+		? "index.php?id=" . $idUpdate . "#contact"
+		: "index.php#contact";
+	header("Location: " . $tujuan);
 	exit;
 }
 
