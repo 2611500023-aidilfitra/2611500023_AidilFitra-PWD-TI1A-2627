@@ -290,6 +290,7 @@ $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];
 
+// P14
 if (count($errors) > 0) {
 	// Menyimpan pesan kesalahan dan input lama ke session.
 	$_SESSION["form_errors"] = $errors;
