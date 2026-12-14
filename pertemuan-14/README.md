@@ -116,4 +116,14 @@ pengembangan P14.
 [formulir menampilkan data lama dan belum dapat mengirimkan perubahan.]
 **Status pemeriksaan:** [Selesai]
 
-
+## D.2 Mengaktifkan Pengiriman Formulir Edit
+- Berkas: `index.php`
+- Lokasi perubahan: Elemen pembuka `#contactForm`
+- Metode pengiriman: `POST`
+- Atribut `onsubmit="return false;"`: [Sudah dihapus]
+**Hasil pemeriksaan aktual:**
+[atribut onsubmit="return false;" tidak lagi digunakan pada elemen
+formulir.]
+**Status:** [Selesai/Belum selesai]
+**Catatan:** Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditambahkan
+pada tahap berikutnya.
