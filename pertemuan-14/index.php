@@ -401,7 +401,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	// $_SESSION["nama"] = $nama;
 	// $_SESSION["email"] = $email;
 	// $_SESSION["semester"] = $semesterForm;
-	// $_SESSION["tanggal"] = $tanggal;
+	// $_SESSION["tanggal"] = $tanggal;	
 	// $_SESSION["jenis_pesan"] = $jenisPesan;
 	// $_SESSION["minat"] = $minat;
 	// $_SESSION["prodi"] = $prodi;
