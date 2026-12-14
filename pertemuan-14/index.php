@@ -119,7 +119,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 			exit;
 		}
 	}
-	
+
 	// Pemrosesan data formulir dilakukan di dalam blok ini.
 	// Mengambil data teks dari formulir.
 	$nama = is_string($_POST["nama"] ?? null)
@@ -290,6 +290,17 @@ $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];
 
+if (count($errors) > 0) {
+	// Menyimpan pesan kesalahan dan input lama ke session.
+	$_SESSION["form_errors"] = $errors;
+	$_SESSION["old_input"] = $oldInput;
+	unset($_SESSION["status_validasi"]);
+} elseif ($aksiForm === "update") {
+	// Proses UPDATE dikembangkan pada bagian G.
+} else {
+	// Proses CREATE tetap dipertahankan
+}
+
 // Menghapus data sementara agar hanya ditampilkan satu kali.
 unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
@@ -374,7 +385,7 @@ unset($_SESSION["error_rencana"]);
 
 // P7: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-	
+
 	// Mengambil data teks dari formulir tambah maupun edit
 	$nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
 	$email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
@@ -424,7 +435,7 @@ berupa angka 1 sampai 14.";
 		"prodi" => $prodi,
 		"pesan" => $pesan
 	];
-	
+
 	# pertemuan 9
 	// Menyimpan semua data formulir ke dalam SATU ARRAY di session
 	$_SESSION["form_data"] = [
