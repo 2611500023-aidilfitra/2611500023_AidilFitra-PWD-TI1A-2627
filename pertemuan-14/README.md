@@ -142,4 +142,20 @@ pada tahap berikutnya.
 **Catatan kendala:**
 ["Tidak ada".]
 
+## D.4 Pemisahan Tombol Formulir Tambah dan Edit
+**Hasil pemeriksaan formulir tambah:**
+- Tombol Kirim: [Ditampilkan]
+- Tombol Batal: [Ditampilkan]
+**Hasil pemeriksaan formulir edit:**
+- Tombol Simpan Perubahan: [Ditampilkan]
+- Tautan Batal: [Ditampilkan]
+- Tujuan tautan Batal: [Sesuai]
+**Hasil pemeriksaan record tidak ditemukan:**
+- Tombol pengiriman formulir: [Tidak ditampilkan]
+**Catatan hasil pengujian:**
+[1. Pada mode tambah , pastikan tombol Kirim dan Batal ditampilkan. 2.  Pada mode edit dengan record yang ditemukan, pastikan tombol Simpan Perubahan dan tautan Batal
+ditampilkan. 3. Pada mode edit dengan record yang tidak ditemukan, pastikan tombol pengiriman tidak ditampilkan. 4. Klik tautan Batal pada mode edit dan pastikan peramban kembali ke index.php#contact .]
 
+**Status:** [Selesai]
+**Catatan kendala:**
+["Tidak ada".]
