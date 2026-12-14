@@ -182,3 +182,14 @@ data formulir.]
 **Catatan kendala:**
 ["Tidak ada".]
 
+## E.3 Validasi Primary Key
+- Berkas: `index.php`
+- Variabel masukan: `$idInput`
+- Variabel hasil validasi: `$idUpdate`
+- Sumber nilai: `$_POST["id"]`
+- Fungsi validasi: `FILTER_VALIDATE_INT`
+- Batas minimum: `1`
+- Penanganan primary key tidak valid: Session, redirect, dan `exit`.
+**Hasil pemeriksaan aktual:**
+[kode validasi primary key berada setelah pemeriksaan aksi dan sebelum pemrosesan data formulir, validasi hanya dijalankan untuk aksi update,  bukan untuk aksi tambah ]
+**Status:** [Selesai]
