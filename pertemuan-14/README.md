@@ -193,3 +193,18 @@ data formulir.]
 **Hasil pemeriksaan aktual:**
 [kode validasi primary key berada setelah pemeriksaan aksi dan sebelum pemrosesan data formulir, validasi hanya dijalankan untuk aksi update,  bukan untuk aksi tambah ]
 **Status:** [Selesai]
+
+## E.4 Pemeriksaan Penanganan Permintaan Tidak Valid
+**Hasil pemeriksaan kode:**
+- Aksi formulir tidak valid: [Ditangani]
+- Primary key tidak valid: [Ditangani]
+- Pesan kesalahan disimpan melalui session: [Ya/Tidak]
+- Redirect dilakukan: [Ya/Tidak]
+- Pemrosesan dihentikan menggunakan `exit`: [Ya/Tidak]
+- Urutan pemeriksaan: [Sesuai/Belum sesuai]
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual terhadap struktur blok POST.]
+**Status:** [Selesai/Belum selesai]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
