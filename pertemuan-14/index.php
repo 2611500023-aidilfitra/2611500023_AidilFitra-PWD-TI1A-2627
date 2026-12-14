@@ -27,6 +27,7 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 // P13: Mengambil dan memvalidasi ID record melalui GET.
 $pesanEdit = "";
 $dataEdit = null;
+$aksiForm = "";
 
 if (isset($_GET["id"])) {
 
@@ -154,6 +155,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 			}
 		}
 	}
+	$minatValid = array_values(array_unique($minatValid));
 
 	// Validasi nama.
 	if (strlen($nama) < 3 || strlen($nama) > 50) {
@@ -300,7 +302,7 @@ if (count($errors) > 0) {
 } elseif ($aksiForm === "update") {
 	// Proses UPDATE dikembangkan pada bagian G.
 	// Memastikan primary key valid benar-benar menunjuk record yang ada.
-	$sqlCek = "SELECT id FROM tbl_kontak_nim WHERE id = ?";
+	$sqlCek = "SELECT id FROM tbl_kontak_2611500023 WHERE id = ?";
 	$stmtCek = mysqli_prepare($koneksi, $sqlCek);
 	$recordAda = false;
 
@@ -325,7 +327,7 @@ if (count($errors) > 0) {
 		$_SESSION["old_input"] = $oldInput;
 	} else {
 		$minat = implode(", ", $minatValid);
-		$sqlUpdate = "UPDATE tbl_kontak_nim SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan =
+		$sqlUpdate = "UPDATE tbl_kontak_2611500023 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan =
 ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
 		$stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
 		if ($stmtUpdate) {
@@ -787,14 +789,16 @@ switch ($programStudi) {
 
 			<form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
 				<?= !$modeEdit ? 'data-validation="contact"' : '' ?>
-				action="index.php" method="post" novalidate
-				<?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
+				action="index.php" method="post" novalidate>
+
 				<?php if ($modeEdit && $recordDitemukan): ?>
 					<input type="hidden" name="aksi" value="update" />
 					<input type="hidden" name="id" value="<?= bersihkan($dataEdit["id"]); ?>" />
 				<?php elseif (!$modeEdit): ?>
 					<input type="hidden" name="aksi" value="tambah" />
 				<?php endif; ?>
+
+				<p class="form-feedback" data-form-feedback aria-live="polite"></p>
 
 				<div class="form-group">
 					<label for="nama">Nama Lengkap</label><br />
