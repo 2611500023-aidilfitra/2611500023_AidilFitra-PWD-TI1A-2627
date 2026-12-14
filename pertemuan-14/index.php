@@ -289,6 +289,7 @@ VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];
+$hasOldInput = isset($_SESSION["old_input"]);
 
 // P14
 if (count($errors) > 0) {
