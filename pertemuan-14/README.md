@@ -168,3 +168,17 @@ ditampilkan. 3. Pada mode edit dengan record yang tidak ditemukan, pastikan tomb
 **Hasil pemeriksaan aktual:**
 [Tuliskan hasil pemeriksaan kode.]
 **Status:** [Selesai/Belum selesai]
+
+## E.2 Pemeriksaan Aksi Formulir
+- Berkas: `index.php`
+- Variabel aksi: `$aksiForm`
+- Nilai yang diizinkan: `tambah` dan `update`
+- Pemeriksaan menggunakan: `in_array()`
+- Penanganan aksi tidak valid: Session, redirect, dan `exit`.
+**Hasil pemeriksaan aktual:**
+[kode pemeriksaan aksi ditempatkan di dalam blok POST dan sebelum pengambilan
+data formulir.]
+**Status:** [Selesai]
+**Catatan kendala:**
+["Tidak ada".]
+
