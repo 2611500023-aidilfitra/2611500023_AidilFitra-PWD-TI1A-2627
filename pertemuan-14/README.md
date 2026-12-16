@@ -490,22 +490,23 @@ pesan, minat, program studi, dan pesan.
 
 - ID record: [1]
 - Nama: [AIDIL FITRA]
-  **Hasil pengujian:**
-  | Elemen formulir | Hasil tampilan |
-  | -------------------- | --------------------- |
-  | Nama | [Sesuai] |
-  | Email | [Sesuai] |
-  | Semester | [Sesuai] |
-  | Tanggal | [Sesuai] |
-  | Radio jenis pesan | [Sesuai] |
-  | Checkbox minat | [Sesuai] |
-  | Select program studi | [Sesuai] |
-  | Pesan | [Sesuai] |
-  **Catatan hasil pengujian:**
-  [1. Membuka salah satu record melalui tautan Edit 2. Memastikan seluruh elemen formulir menampilkan data awal sesuai record 3. Melakukan pengujian UPDATE dengan data yang tidak memenuhi validasi, contohnya memberi nilai semester dengan 0 4. Setelah peramban kembali ke formulir Edit, periksa apakah seluruh nilai masukan yang dikirim sebelumnya ditampilkan kembali 5. Memastikan pilihan radio, checkbox, dan select juga mempertahankan pilihan sebelumnya]
-  **Status pengujian:** [Berhasil]
-  **Catatan kendala:**
-  ["Tidak ada".]
+
+**Hasil pengujian:**
+| Elemen formulir | Hasil tampilan |
+| -------------------- | --------------------- |
+| Nama | [Sesuai] |
+| Email | [Sesuai] |
+| Semester | [Sesuai] |
+| Tanggal | [Sesuai] |
+| Radio jenis pesan | [Sesuai] |
+| Checkbox minat | [Sesuai] |
+| Select program studi | [Sesuai] |
+| Pesan | [Sesuai] |
+**Catatan hasil pengujian:**
+[1. Membuka salah satu record melalui tautan Edit 2. Memastikan seluruh elemen formulir menampilkan data awal sesuai record 3. Melakukan pengujian UPDATE dengan data yang tidak memenuhi validasi, contohnya memberi nilai semester dengan 0 4. Setelah peramban kembali ke formulir Edit, periksa apakah seluruh nilai masukan yang dikirim sebelumnya ditampilkan kembali 5. Memastikan pilihan radio, checkbox, dan select juga mempertahankan pilihan sebelumnya]
+**Status pengujian:** [Berhasil]
+**Catatan kendala:**
+["Tidak ada".]
 
 ## I.5 Pengujian Primary Key dan Record Tidak Ditemukan
 
@@ -566,12 +567,8 @@ pesan, minat, program studi, dan pesan.
 - Setelah perintah sementara dihapus: [Formulir ditampilkan]
 - Perintah pengujian sementara: Sudah dihapus
   **Catatan hasil pengujian:**
-  1. Membuka aplikasi melalui peramban. Memastikan formulir tambah ditampikan pada kondisi normal
-  2. Untuk menguji kondisi formulir disembunyikan, buka pertemuan-14\index.php dan cari bagian pengambilan nilai session $blokirForm
-  3. Menambahkan sementara perintah $blokirForm = true; setelah pengambilan nilai session dan sebelum variabel session dihapus menggunakan unset()
-  4. Menyimpan perubahan dan muat ulang halaman melalui peramban. Pastikan formulir tidak ditampilkan
-  5. Hapus kembali perintah sementara $blokirForm = true;, simpan perubahan, dan muat ulang halaman. Pastikan formulir ditampilkan kembali
-     **Status:** [Selesai]
+  [1. Membuka aplikasi melalui peramban. Memastikan formulir tambah ditampikan pada kondisi normal 2. Untuk menguji kondisi formulir disembunyikan, buka pertemuan-14\index.php dan cari bagian pengambilan nilai session $blokirForm 3. Menambahkan sementara perintah $blokirForm = true; setelah pengambilan nilai session dan sebelum variabel session dihapus menggunakan unset() 4. Menyimpan perubahan dan muat ulang halaman melalui peramban. Pastikan formulir tidak ditampilkan 5. Hapus kembali perintah sementara $blokirForm = true;, simpan perubahan, dan muat ulang halaman. Pastikan formulir ditampilkan kembali]
+  **Status:** [Selesai]
 
 ## J.4 Memverifikasi Hasil UPDATE melalui READ
 
@@ -586,12 +583,7 @@ pesan, minat, program studi, dan pesan.
 - Data terbaru pada READ: [Ditampilkan]
 - Kesesuaian data hasil READ: [Sesuai]
   **Catatan hasil pengujian:**
-  1. Memilih salah satu record yang tersedia melalui tautan Edit (ID 1)
-  2. Mengubah satu atau beberapa atribut data (Pesan)
-  3. Mengirim perubahan menggunakan tombol Simpan Perubahan
-  4. Memastikan pesan keberhasilan UPDATE ditampikan setelah redirect
-  5. Memeriksa kembali record pada daftar data kontak
-  6. Memastikan nilai yang ditampilkan telah sesuai dengan perubahan yang dikirimkan
+  [1. Memilih salah satu record yang tersedia melalui tautan Edit (ID 1) 2. Mengubah satu atau beberapa atribut data (Pesan) 3. Mengirim perubahan menggunakan tombol Simpan Perubahan 4. Memastikan pesan keberhasilan UPDATE ditampikan setelah redirect 5. Memeriksa kembali record pada daftar data kontak 6.Memastikan nilai yang ditampilkan telah sesuai dengan perubahan yang dikirimkan]
 
   **Status:** [Berhasil]
   **Catatan kendala:**
