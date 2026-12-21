@@ -126,3 +126,13 @@ pendukung tersedia, layanan Apache dan MySQL berjalan,]
 - Pesan: Keberhasilan dan kesalahan melalui session.
 - Penampilan pesan: Menggunakan mekanisme flash message P14.
 - Pengujian fungsional: Dilakukan pada tahap G.
+
+### G. Menambahkan Formulir DELETE
+- Berkas: `index.php` dan `style.css`.
+- Formulir: POST dengan nilai `aksi` dan `id`.
+- Konfirmasi: JavaScript `confirm()`.
+- Tampilan: Tombol Edit dan Delete pada setiap record.
+- Pengujian pembatalan penghapusan: Berhasil.
+- Pengujian penghapusan dan pesan flash: Berhasil.
+- Pemeriksaan data setelah halaman dimuat ulang: Berhasil.
+- Status: Selesai.
