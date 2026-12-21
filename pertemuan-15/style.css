@@ -209,26 +209,49 @@ footer p {
   margin: 0;
 }
 
-.form-feedback-error {
-  color: #c62828;
+/* P12: Pesan hasil validasi formulir */
+.form-feedback-success {
+  padding: 12px 16px;
+  margin: 16px 0;
+  color: #166534;
+  background-color: #dcfce7;
+  border: 1px solid #86efac;
+  border-radius: 6px;
 }
+
+.form-feedback-error {
+  padding: 12px 16px;
+  margin: 16px 0;
+  color: #991b1b;
+  background-color: #fee2e2;
+  border: 1px solid #fca5a5;
+  border-radius: 6px;
+}
+
+.form-feedback-error li {
+  margin-left: 20px;
+}
+
 /* P15 */
 .aksi-data {
   display: flex;
   align-items: center;
   gap: 10px;
 }
+
 .aksi-data form {
   display: flex;
   align-items: center;
   margin: 0;
 }
+
 #contact .aksi-data .btn-edit,
 #contact .aksi-data .btn-delete {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
+  width: auto;
   height: 36px;
   padding: 0 14px;
   margin: 0;
@@ -242,6 +265,7 @@ footer p {
   text-decoration: none;
   cursor: pointer;
 }
+
 #contact .aksi-data .btn-edit {
   background-color: #f59e0b;
 }
@@ -255,9 +279,37 @@ footer p {
   background-color: #b91c1c;
 }
 
-.form-feedback-success {
-  color: #2e7d32;
+/* Layout untuk viewport yang lebih lebar */
+@media (min-width: 768px) {
+  nav {
+    margin-top: 16px;
+  }
+
+  nav ul {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 16px;
+  }
+
+  main {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #contact {
+    grid-column: 1 / -1;
+  }
+
+  #navMenu {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
 }
+
 /* WARNA TEKS SECTION RENCANA KEGIATAN */
 .rencana-section {
   color: #003366;

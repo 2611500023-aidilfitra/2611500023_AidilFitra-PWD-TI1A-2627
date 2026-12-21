@@ -1,50 +1,61 @@
 # PWD – Pertemuan 15 (DELETE melalui POST dan Integrasi CRUD)
+
 ## Identitas Pengembangan
+
 - Mata kuliah: Pemrograman Web Dasar
 - Pertemuan: 15
 - Topik: CRUD – DELETE melalui POST dan Persiapan UAS
 - Direktori pengembangan: `pertemuan - 15/`
 - Baseline: Kode final P14
+
 ## Ruang Lingkup P15
+
 Pengembangan P15 melanjutkan aplikasi P14 dengan menambahkan operasi DELETE pada tabel
 `tbl_kontak_2611500023` serta mengintegrasikan operasi CRUD.
-Ruang lingkup pengembangan meliputi:
+Ruang lingkup pengembangan meliputi:  
+
 1. Penambahan formulir Delete pada halaman READ.
 2. Pengiriman permintaan penghapusan menggunakan metode POST setelah konfirmasi pengguna.
-3. Pemeriksaan metode HTTP dan validasi *primary key* .
-4. Eksekusi DELETE menggunakan MySQLi *Prepared Statement* dengan kondisi WHERE berdasarkan
-*primary key* .
-5. Penerapan PRG dan *flash message* berbasis session.
+3. Pemeriksaan metode HTTP dan validasi _primary key_ .
+4. Eksekusi DELETE menggunakan MySQLi _Prepared Statement_ dengan kondisi WHERE berdasarkan
+   _primary key_ .
+5. Penerapan PRG dan _flash message_ berbasis session.
 6. Integrasi dan pengujian CREATE, READ, UPDATE, dan DELETE pada satu tabel.
 7. Identifikasi dan perbaikan galat serta pembaruan dokumentasi.
 8. Pengelolaan perkembangan kode menggunakan Git/GitHub.
-Operasi CREATE, READ, dan UPDATE dari P14 tetap dipertahankan. Pengelolaan data lebih dari satu
-tabel tidak termasuk dalam pembahasan P15.
+   Operasi CREATE, READ, dan UPDATE dari P14 tetap dipertahankan. Pengelolaan data lebih dari satu
+   tabel tidak termasuk dalam pembahasan P15.
+
 ## Catatan Tahapan Pengembangan
+
 ### Tahap A – Pendahuluan
+
 - Posisi P15: Melanjutkan aplikasi P14 dengan menambahkan operasi DELETE dan mengintegrasikan
-CRUD.
+  CRUD.
 - Fokus pengembangan: Penghapusan data melalui POST dan integrasi CRUD pada satu tabel.
 - Status: Ruang lingkup pengembangan telah dipahami.
 - Perubahan kode: Belum dilakukan pada tahap ini.
 
 ## B.1 Pemeriksaan Artefak P14
+
 - Direktori sumber: `pertemuan - 14/`
 - Status aplikasi: [Dapat dijalankan/Tidak dapat dijalankan]
 - Fitur READ: [Data berhasil ditampilkan]
 - Fitur CREATE: [Berhasil]
 - Fitur UPDATE: [Berhasil]
 - Fitur DELETE: Belum tersedia pada baseline P14.
-**Catatan hasil pemeriksaan:**
-[aplikasi P14 dapat diakses, data kontak dapat ditampilkan, CREATE berhasil
-menambahkan data, dan UPDATE berhasil menyimpan perubahan.]
-**Status pemeriksaan:** [Berhasil]
-**Catatan kendala:** ["Tidak ada".]
+  **Catatan hasil pemeriksaan:**
+  [memastikan P14 dapat diakses, data kontak dapat ditampilkan, CREATE berhasil
+  menambahkan data, dan UPDATE berhasil menyimpan perubahan.]
+  **Status pemeriksaan:** [Berhasil]
+  **Catatan kendala:** ["Tidak ada".]
 
 ## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+
 **Lokasi direktori proyek:**
 `C:\laragon\www\pwd\2611500023_AidilFitra-PWD-TI1A-2627\pertemuan-15\`
 **Hasil pemeriksaan struktur direktori:**
+
 - `index.php`: [Tersedia]
 - `fungsi.php`: [Tersedia]
 - `koneksi.php`: [Tersedia]
@@ -53,22 +64,22 @@ menambahkan data, dan UPDATE berhasil menyimpan perubahan.]
 - `README.md`: [Tersedia]
 - `db - p14 - db_pwd_2611500023.sql`: [Tersedia]
 - Direktori `img/` dan berkas `foto - profil.jpg`: [Tersedia]
-**Hasil pemeriksaan layanan:**
+  **Hasil pemeriksaan layanan:**
 - Apache: [Berjalan]
 - MySQL: [Berjalan]
-**Alamat aplikasi P15:**
-`http://localhost/pwd/[direktori - proyek]/pertemuan - 15/`
-**Hasil pengujian aplikasi:**
+  **Alamat aplikasi P15:**
+  `C:\laragon\www\pwd\2611500023_AidilFitra-PWD-TI1A-2627\pertemuan-15\`
+  **Hasil pengujian aplikasi:**
 - Halaman utama: [Dapat diakses]
 - Tampilan profil dan navigasi: [Sesuai]
 - Penyajian data kontak: [Data berhasil ditampilkan]
-**Catatan hasil pemeriksaan:**
-[struktur direktori P15 sesuai dengan susunan yang ditentukan, seluruh berkas
-pendukung tersedia, layanan Apache dan MySQL berjalan,]
-**Status pemeriksaan:** [Berhasil]
-**Catatan kendala:** ["Tidak ada".]
+  **Catatan hasil pemeriksaan:**
+  [Memastikan struktur direktori P15 sesuai dengan susunan yang ditentukan, seluruh berkas pendukung tersedia, layanan Apache dan MySQL berjalan, serta aplikasi dapat diakses melalui peramban. Memeriksa halaman utama, tampilan profil, navigasi, dan penyajian data kontak]
+  **Status pemeriksaan:** [Berhasil]
+  **Catatan kendala:** ["Tidak ada".]
 
 ## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+
 - Nama basis data: `db_pwd_2611500023`
 - Nama tabel: `tbl_kontak_2611500023`
 - Atribut primary key: `id`
@@ -76,18 +87,19 @@ pendukung tersedia, layanan Apache dan MySQL berjalan,]
 - `AUTO_INCREMENT`: [Ya]
 - Jumlah record saat pemeriksaan: [6]
 - Record yang tersedia untuk pengujian: [1]
-**Hasil pemeriksaan:**
+  **Hasil pemeriksaan:**
 - Basis data tersedia: [Ya]
 - Tabel kontak tersedia: [Ya]
 - Struktur atribut sesuai: [Ya]
 - Primary key dan `AUTO_INCREMENT` sesuai: [Ya]
 - Record kontak tersedia: [Ya]
-**Catatan hasil pemeriksaan:**
-[Tuliskan hasil pemeriksaan aktual basis data, struktur tabel, dan record yang tersedia.]
-**Status pemeriksaan:** [Berhasil]
-**Catatan kendala:** ["Tidak ada".]
+  **Catatan hasil pemeriksaan:**
+  [Memastikan basis data db_pwd_261500023 dan tabel tbl_kontak_2611500009 tersedia. Memeriksa struktur atribut, primary key, AUTO_INCREMENT, dan keberadaan record]
+  **Status pemeriksaan:** [Berhasil]
+  **Catatan kendala:** ["Tidak ada".]
 
 ### Tahap C – Memahami Konsep dan Alur Operasi DELETE
+
 - Operasi: DELETE berdasarkan primary key (`id`).
 - Metode pengiriman: POST setelah konfirmasi pengguna.
 - Pemrosesan: Validasi primary key dan MySQLi Prepared Statement.
@@ -97,12 +109,14 @@ pendukung tersedia, layanan Apache dan MySQL berjalan,]
 - Status: Alur operasi DELETE telah dipahami.
 
 ### D.1 Menambahkan Aksi DELETE
+
 - Berkas: `index.php`
 - Lokasi: Pemeriksaan daftar aksi formulir POST.
 - Aksi yang diizinkan: `tambah`, `update`, dan `hapus`.
 - Status: Selesai.
 
 ### D.2 Validasi Primary Key DELETE
+
 - Berkas: `index.php`
 - Variabel: `$idInput` dan `$idHapus`.
 - Validasi: `FILTER_VALIDATE_INT` dengan minimum `1`.
@@ -110,6 +124,7 @@ pendukung tersedia, layanan Apache dan MySQL berjalan,]
 - Pengujian fungsional: Dilakukan pada tahap G.
 
 ### E. Menjalankan Operasi DELETE
+
 - Berkas: `index.php`
 - Kueri: `DELETE FROM tbl_kontak_2611500023 WHERE id = ?`.
 - Pemrosesan: MySQLi Prepared Statement.
@@ -121,6 +136,7 @@ pendukung tersedia, layanan Apache dan MySQL berjalan,]
 - Status: Kode DELETE telah ditambahkan.
 
 ### F. Menerapkan PRG dan Flash Message
+
 - Pengalihan: `index.php#contact` setelah pemrosesan DELETE.
 - Pola: Post - Redirect - Get (PRG).
 - Pesan: Keberhasilan dan kesalahan melalui session.
@@ -128,6 +144,7 @@ pendukung tersedia, layanan Apache dan MySQL berjalan,]
 - Pengujian fungsional: Dilakukan pada tahap G.
 
 ### G. Menambahkan Formulir DELETE
+
 - Berkas: `index.php` dan `style.css`.
 - Formulir: POST dengan nilai `aksi` dan `id`.
 - Konfirmasi: JavaScript `confirm()`.
@@ -136,3 +153,12 @@ pendukung tersedia, layanan Apache dan MySQL berjalan,]
 - Pengujian penghapusan dan pesan flash: Berhasil.
 - Pemeriksaan data setelah halaman dimuat ulang: Berhasil.
 - Status: Selesai.
+
+### H. Persiapan UAS
+
+- Ruang lingkup: Pengembangan aplikasi CRUD satu tabel.
+- Materi: HTML, CSS, PHP, MySQLi, validasi, session, PRG, dan Git/GitHub.
+- Durasi UAS: 100 menit.
+- Lingkungan pengerjaan: Laragon dan localhost.
+- Pengumpulan: Repositori GitHub dan LMS.
+- Status: Persiapan teknis dan materi telah diperiksa.
